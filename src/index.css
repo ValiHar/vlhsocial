@@ -201,12 +201,7 @@ body { background: #10191a; }
     to { offset-distance: 4%; }
   }
 }
-.about-stage.is-entered .hero-headline { animation: heroHeadlineIn 1s cubic-bezier(.19,1,.22,1) backwards; }
-.about-stage.is-entered .hero-tagline span { animation: wordFade .7s ease-out backwards; }
-.about-stage.is-entered .intro-body { animation: aboutTextIn 1s cubic-bezier(.19,1,.22,1) .18s backwards; }
 .about-stage.is-entered .about-portrait { animation: aboutPortraitIn 1s cubic-bezier(.19,1,.22,1) backwards; }
-.about-stage.is-entered .cta-btn { animation: ctaIn .85s cubic-bezier(.23,1.2,.32,1) .45s backwards; }
-.about-stage.is-entered .cta-btn + .cta-btn { animation-delay: .56s; }
 
 .work-inner { max-width: 1040px; margin-inline: auto; }
 .work-inner .display-title { font-size: clamp(32px, 3.5vw, 48px); }
@@ -286,9 +281,6 @@ body { background: #10191a; }
   color: #ffe3d1;
   border: 1px solid #aeb8b447;
 }
-.work-stage.is-entered .skill-chip { animation: skillCascade .8s cubic-bezier(.23,1.2,.32,1) backwards; }
-.work-stage.is-entered .project-card.side-left { animation: projectInLeft .8s cubic-bezier(.35,.6,.25,1) .12s backwards; }
-.work-stage.is-entered .project-card.side-right { animation: projectInRight .8s cubic-bezier(.35,.6,.25,1) .12s backwards; }
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr 2.85fr 1fr;
@@ -310,8 +302,6 @@ body { background: #10191a; }
 .snapshot.desk { rotate: -7deg; margin-bottom: 32%; }
 .snapshot.climb { rotate: 7deg; margin-top: 32%; }
 @media (prefers-reduced-motion: no-preference) { .snapshot:hover { rotate: 0deg; } }
-.contact-stage.is-entered .snapshot { animation: photoIn .85s ease-out .2s backwards; }
-.contact-stage.is-entered .climb { animation-delay: .4s; }
 @media (max-width: 959px) {
   .contact-layout { grid-template-columns: 1fr 1fr; gap: 36px 22px; }
   .contact-inner { grid-column: 1 / -1; }
@@ -320,11 +310,8 @@ body { background: #10191a; }
   .snapshot img { aspect-ratio: 1; }
   .snapshot figcaption { font-size: clamp(15px, 4.7vw, 20px); }
 }
-.contact-stage.is-entered .contact-heading { animation: contactHeadingIn 1.05s cubic-bezier(.23,1.4,.32,1) backwards; }
 .underline-svg path { stroke-dasharray: 260; stroke-dashoffset:260; }
 .contact-stage.is-entered .underline-svg path { animation: underlineDraw .7s ease forwards .45s; }
-.contact-stage.is-entered .contact-subline { animation: contactSublineIn .9s cubic-bezier(.35,.6,.25,1) backwards .25s; }
-.contact-stage.is-entered .cta-btn { animation: ctaIn 1s cubic-bezier(.23,1.2,.32,1) backwards; }
 
 .page-shell { width: min(86%, 1060px); padding: 38px 0 64px; margin-inline: auto; animation: pageIn .5s ease-out; }
 .project-lead, .project-story { display: grid; gap: 7%; }
@@ -633,14 +620,71 @@ body { background: #10191a; }
   .underline-svg path { stroke-dashoffset: 0; }
 }
 
-/* Avoid a flash of fully visible text before the first observer callback. */
-@media (prefers-reduced-motion: no-preference) {
-  .fullpage-section:not(.is-entered) .section-inner { opacity: 0; }
+/* Let the browser scroll the document on phones, including swipes over the header. */
+@media screen and (max-width: 767px), screen and (hover: none), screen and (pointer: coarse) {
+  html {
+    --nav-height: clamp(60px, 8svh, 76px);
+    scroll-padding-top: var(--nav-height);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  .site { height: auto; min-height: 100svh; }
+  .site > main { flex: 1 0 auto; overflow: visible; }
+  /* Keep fragment targets in place while the browser performs its page transition. */
+  .page-shell { animation: none; }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    min-height: var(--nav-height);
+    padding-inline: 3%;
+    background: #111c1d;
+    border-bottom: 1px solid #ffffff0f;
+  }
+  .site-footer { padding-block: 12px max(16px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  /* Even on a tall tablet, each destination should reach the navigation midpoint. */
+  .fullpage-section { min-height: 56svh; padding-block: 20px 36px; }
+  .fullpage-section:last-child { padding-bottom: 16px; }
+  .section-next-trigger { display: none; }
+
+  /* The colors move with the content, independent of the active navigation item. */
+  .site:has(.section-scroll) .backdrop {
+    background:
+      radial-gradient(ellipse 75% 16% at 76% 13%, #32595177, transparent),
+      linear-gradient(175deg, #101b1d, #1d3633 24%, #2a1c19 39%, #4d2f27 61%, #141818 77%, #2d3735);
+  }
+  .site:has(.section-scroll) .theme-layer { display: none; }
+  .contact-stage.is-entered .snapshot { animation: settlePhoto .6s ease-out; }
+  @keyframes settlePhoto { from { transform: translateY(10px) scale(.97); } }
+}
+@media screen and (max-width: 767px) {
+  .about-portrait { width: min(72%, clamp(170px, 31svh, 280px)); }
+  .intro-actions { margin-top: 8px; }
+  .contact-actions { margin-top: 24px; gap: 10px; }
+  .contact-actions .cta-btn { padding-inline: 14px; min-height: 46px; gap: 8px; }
 }
 
-/* Touch users can stop between sections, so keep both sections readable there. */
+/* Full-panel entrances and exits belong to the snapping desktop layout. */
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   .section-scroll { scroll-snap-type: y mandatory; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fullpage-section:not(.is-entered) .section-inner { opacity: 0; }
+  }
+  .about-stage.is-entered .hero-headline { animation: heroHeadlineIn 1s cubic-bezier(.19,1,.22,1) backwards; }
+  .about-stage.is-entered .hero-tagline span { animation: wordFade .7s ease-out backwards; }
+  .about-stage.is-entered .intro-body { animation: aboutTextIn 1s cubic-bezier(.19,1,.22,1) .18s backwards; }
+  .about-stage.is-entered .cta-btn { animation: ctaIn .85s cubic-bezier(.23,1.2,.32,1) .45s backwards; }
+  .about-stage.is-entered .cta-btn + .cta-btn { animation-delay: .56s; }
+  .work-stage.is-entered .skill-chip { animation: skillCascade .8s cubic-bezier(.23,1.2,.32,1) backwards; }
+  .work-stage.is-entered .project-card.side-left { animation: projectInLeft .8s cubic-bezier(.35,.6,.25,1) .12s backwards; }
+  .work-stage.is-entered .project-card.side-right { animation: projectInRight .8s cubic-bezier(.35,.6,.25,1) .12s backwards; }
+  .contact-stage.is-entered .snapshot { animation: photoIn .85s ease-out .2s backwards; }
+  .contact-stage.is-entered .climb { animation-delay: .4s; }
+  .contact-stage.is-entered .contact-heading { animation: contactHeadingIn 1.05s cubic-bezier(.23,1.4,.32,1) backwards; }
+  .contact-stage.is-entered .contact-subline { animation: contactSublineIn .9s cubic-bezier(.35,.6,.25,1) backwards .25s; }
+  .contact-stage.is-entered .cta-btn { animation: ctaIn 1s cubic-bezier(.23,1.2,.32,1) backwards; }
   @supports (animation-timeline: view()) {
     .fullpage-section { view-timeline-name: --chapter; }
     .is-entered .section-inner {

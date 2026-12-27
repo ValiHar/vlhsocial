@@ -9,7 +9,7 @@ export default function BackgroundManager({ active }: { active: string }) {
   return (
     <div className="backdrop pointer-events-none" aria-hidden="true">
       {Object.entries(themes).map(([id, background]) => (
-        <div key={id} className="absolute inset-0 transition-opacity duration-700 ease-linear"
+        <div key={id} className="theme-layer absolute inset-0 transition-opacity duration-700 ease-linear"
           style={{ background, opacity: active === id ? 1 : 0 }} />
       ))}
       <div className="star-field" />

@@ -22,28 +22,36 @@ export default function Layout({ children, page }: LayoutProps) {
       const align = () => target.scrollIntoView({ behavior: 'instant' });
       align();
       // Text can wrap differently once the web fonts arrive. Respect any scroll since then.
-      const initialTop = main.scrollTop;
+      const initialTop = main.scrollTop + window.scrollY;
       document.fonts.ready.then(() => {
-        if (main.scrollTop === initialTop && location.hash === '#' + target.id) align();
+        if (main.scrollTop + window.scrollY === initialTop && location.hash === '#' + target.id) align();
       });
     }
     if (page) return;
 
-    // Track the midpoint even on phones where a section can exceed the viewport.
-    const sections = Array.from(main.querySelectorAll('section'));
+    // On touch screens the document scrolls. On desktop only main scrolls.
+    const sections = Array.from(main.querySelectorAll<HTMLElement>('.fullpage-section'));
     const update = () => {
-      const midpoint = main.scrollTop + main.clientHeight / 2;
-      const current = sections.find(section => section.offsetTop + section.offsetHeight > midpoint);
+      const top = main.offsetTop;
+      const midpoint = top + Math.min(main.clientHeight, window.innerHeight - top) / 2;
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const current = atEnd
+        ? sections[sections.length - 1]
+        : sections.find(section => section.getBoundingClientRect().bottom > midpoint);
       if (current) setActive(current.id);
     };
     const observer = new ResizeObserver(update);
     observer.observe(main);
     sections.forEach(section => observer.observe(section));
     main.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     update();
     return () => {
       observer.disconnect();
       main.removeEventListener('scroll', update);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
   }, [page]);
 

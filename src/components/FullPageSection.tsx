@@ -22,12 +22,16 @@ const FullPageSection: React.FC<FullPageSectionProps> = ({
   useEffect(() => {
     const section = ref.current;
     if (!section) return;
+    const main = section.closest('main');
     const observer = new IntersectionObserver(entries => {
-      // Replay the entrance only after the section has fully left the scroll area.
       for (const entry of entries) {
-        section.classList.toggle('is-entered', entry.intersectionRatio >= 0.01);
+        const visible = entry.intersectionRatio >= 0.01;
+        // Only replay entrances when navigating between full desktop panels.
+        if (visible || (main && getComputedStyle(main).scrollSnapType !== 'none')) {
+          section.classList.toggle('is-entered', visible);
+        }
       }
-    }, { root: section.closest('main'), threshold: 0.01 });
+    }, { threshold: 0.01 });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
