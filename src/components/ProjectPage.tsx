@@ -46,9 +46,16 @@ export default function ProjectPage({ project }: { project: Project }) {
         ) : project.slug === 'routing-in-orbit' ? (
           <OrbitPreview project={project} />
         ) : project.views ? (
-          <a href={project.href} aria-label={project.link} className="engine-preview">
-            <img src={siteUrl(project.image)} alt={project.alt} />
-          </a>
+          <figure className="model-preview">
+            <a href={project.href} aria-label={project.link}>
+              <img src={siteUrl(project.image)} alt={project.alt} />
+            </a>
+            {project.credit && (
+              <figcaption className="mt-3 text-sm text-brand-blush">
+                <a className="underline underline-offset-2" href={project.credit.href}>{project.credit.text}</a>
+              </figcaption>
+            )}
+          </figure>
         ) : (
           <img src={siteUrl(project.image)} alt={project.alt} />
         )}
@@ -80,7 +87,7 @@ export default function ProjectPage({ project }: { project: Project }) {
             </section>
           ))}
           {project.views && (
-            <div className="engine-views">
+            <div className="model-views">
               {project.views.map(view => (
                 <a className="text-link" key={view.hash} href={`${project.href}#${view.hash}`}>
                   {view.label} <Icon name="arrow" className="-rotate-45" />

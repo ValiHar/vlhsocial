@@ -216,12 +216,12 @@ body { background: #10191a; }
 .project-groups button:hover { color: var(--paper); }
 .project-groups button[aria-pressed=true] { background: var(--paper); color: #281e1a; }
 .project-controls { margin-left: auto; }
-.project-actions, .engine-views { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+.project-actions, .model-views { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
 .project-actions { min-height: 56px; justify-content: center; margin: 10px 8px 0; }
-.engine-views { margin-top: 20px; }
-.engine-preview { border-radius: 16px; }
-.engine-preview img { aspect-ratio: 1370 / 860; border: 1px solid var(--line); }
-.engine-preview:hover img { border-color: var(--paper); }
+.model-views { margin-top: 20px; }
+.model-preview > a { display: block; border-radius: 16px; }
+.model-preview img { aspect-ratio: 1370 / 860; border: 1px solid var(--line); }
+.model-preview a:hover img { border-color: var(--paper); }
 .project-count { font-size: 15px; font-variant-numeric: tabular-nums; margin-right: 12px; }
 .project-count span { color: var(--quiet); font-size: 13px; }
 .featured-star { font-size: 1.4em; line-height: 1; }
@@ -571,8 +571,8 @@ body { background: #10191a; }
   .card-inner .text-link { margin-top: 8px; }
   .project-tabs { gap: 6px; margin-top: 4px; }
   .project-tabs button { padding: 3px; border-radius: 12px; }
-  .project-tabs img { width: 100%; height: clamp(40px, 10vw, 68px); }
-  .project-tabs span { display: none; }
+  .project-tabs:has(> :nth-child(3)) img { width: 100%; height: clamp(40px, 10vw, 68px); }
+  .project-tabs:has(> :nth-child(3)) span { display: none; }
   .skill-chip { font-size: 13px; padding: 4px 10px; }
   .project-lead, .project-story { padding-block: 24px; }
   .next-project { font-size: 22px; }
@@ -638,15 +638,16 @@ body { background: #10191a; }
   .fullpage-section:not(.is-entered) .section-inner { opacity: 0; }
 }
 
-/* Soften the outgoing section only once its content has scrolled past. */
-@supports (animation-timeline: view()) {
-  .fullpage-section {
-    view-timeline-name: --chapter;
-  }
-  .is-entered .section-inner {
-    animation: chapterExit linear both;
-    animation-timeline: --chapter;
-    animation-range: exit 25% exit 75%;
+/* Touch users can stop between sections, so keep both sections readable there. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .section-scroll { scroll-snap-type: y mandatory; }
+  @supports (animation-timeline: view()) {
+    .fullpage-section { view-timeline-name: --chapter; }
+    .is-entered .section-inner {
+      animation: chapterExit linear both;
+      animation-timeline: --chapter;
+      animation-range: exit 25% exit 75%;
+    }
   }
 }
 

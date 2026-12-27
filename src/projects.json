@@ -124,5 +124,44 @@
       { "label": "Move the crankshaft", "hash": "kurbeltrieb" },
       { "label": "Trace the wiring", "hash": "harness" }
     ]
+  },
+  {
+    "slug": "anatomy",
+    "category": "fun",
+    "title": "A 3D atlas of human anatomy",
+    "shortTitle": "Anatomy",
+    "field": "Interactive 3D atlas",
+    "role": "Developer",
+    "organization": "Personal project",
+    "technologies": ["Three.js", "TypeScript", "C++", "meshoptimizer", "3D animation"],
+    "image": "/photos/anatomy.jpg",
+    "alt": "Front view of the muscular system in the atlas with German and Latin labels",
+    "credit": {
+      "text": "Adapted from BodyParts3D, © The Database Center for Life Science (CC BY 4.0).",
+      "href": "https://github.com/ValiHar/Anatomy/blob/main/Lizenzen/BodyParts3D.md"
+    },
+    "summary": "I adapted the viewer I built for my BMW engine to explore the human body. You can separate the bones of the skull, look inside the heart or step through a breath.",
+    "sections": [
+      {
+        "heading": "From pistons to lungs",
+        "text": "In my engine model, a slider turns the crankshaft. In the atlas, the same control takes you through a single breath. Drag it to see the lungs and diaphragm move together, or press play to watch the cycle repeat."
+      },
+      {
+        "heading": "Taking the skull apart",
+        "text": "Open the skull view and slide the bones apart. Each piece moves just far enough to reveal its shape. Pick one to turn it over on its own, then bring the pieces back together to see where it fits. The labels pair German names with their Latin equivalents."
+      },
+      {
+        "heading": "An atlas you can take offline",
+        "text": "I packed 690 selectable parts into a single HTML file. The base model works offline. When you’re online and open a close-up, the viewer loads finer surfaces just for that part of the body."
+      }
+    ],
+    "link": "Explore the atlas in 3D",
+    "href": "https://valihar.github.io/Anatomy/",
+    "source": "https://github.com/ValiHar/Anatomy",
+    "views": [
+      { "label": "Separate the skull bones", "hash": "schaedel" },
+      { "label": "Look inside the heart", "hash": "herz" },
+      { "label": "Follow a breath", "hash": "atmung" }
+    ]
   }
 ]

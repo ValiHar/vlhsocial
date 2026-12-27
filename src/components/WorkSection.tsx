@@ -64,8 +64,8 @@ const initialGroup = groups.find(group => group.projects.some(p => p.slug === se
 const WorkSection: React.FC = () => {
   const [group, setGroup] = useState(initialGroup);
   const { projects } = group;
-  const soloProject = projects.length === 1 && 'href' in projects[0] ? projects[0] : null;
   const [active, setActive] = useState(Math.max(0, projects.findIndex(p => p.slug === selectedSlug)));
+  const current = projects[active];
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const selectProject = (index: number, nextGroup = group) => {
@@ -129,7 +129,7 @@ const WorkSection: React.FC = () => {
           aria-roledescription={projects.length > 1 ? 'carousel' : undefined}
           aria-label={group.name}
         >
-          <div key={group.name} {...(projects.length > 1 ? swipe : {})} className="overflow-clip rounded-2xl p-2 -mx-2">
+          <div key={group.name} {...(projects.length > 1 ? swipe : {})} className="overflow-clip rounded-2xl p-2 -mx-2 touch-pan-y touch-pinch-zoom">
             <div style={{ transform: `translateX(-${active * 100}%)` }}
               className="flex transition-transform duration-500 ease-out" aria-live="polite">
               {projects.map((p, i) => (
@@ -170,15 +170,15 @@ const WorkSection: React.FC = () => {
               ))}
             </div>
           )}
-          {soloProject && (
+          {'source' in current && current.source && (
             <div className="project-actions">
-              <a className="text-link" href={soloProject.href}>{soloProject.link} <Icon name="arrow" className="-rotate-45" /></a>
-              {soloProject.source && <a className="text-link" href={soloProject.source}><Icon name="github" /> View source</a>}
+              <a className="text-link" href={current.href}>{current.link} <Icon name="arrow" className="-rotate-45" /></a>
+              <a className="text-link" href={current.source}><Icon name="github" /> View source</a>
             </div>
           )}
         </div>
         <ul className="work-skills flex flex-wrap justify-center gap-2 mt-7" aria-label="Technologies and methods">
-          {projects[active].technologies.map((skill, i) => (
+          {current.technologies.map((skill, i) => (
             <li key={skill} className="skill-chip" style={{ animationDelay: `${120 + i * 100}ms` }}>
               {skill}
             </li>

@@ -18,7 +18,15 @@ export default function Layout({ children, page }: LayoutProps) {
 
     // Fragment targets are only available after React has mounted the page.
     const target = document.getElementById(location.hash.slice(1));
-    target?.scrollIntoView({ behavior: 'instant' });
+    if (target) {
+      const align = () => target.scrollIntoView({ behavior: 'instant' });
+      align();
+      // Text can wrap differently once the web fonts arrive. Respect any scroll since then.
+      const initialTop = main.scrollTop;
+      document.fonts.ready.then(() => {
+        if (main.scrollTop === initialTop && location.hash === '#' + target.id) align();
+      });
+    }
     if (page) return;
 
     // Track the midpoint even on phones where a section can exceed the viewport.
@@ -45,7 +53,7 @@ export default function Layout({ children, page }: LayoutProps) {
       <Header active={active} />
       <main
         ref={mainRef}
-        className={`relative min-h-0 flex-1 w-full overflow-y-auto motion-safe:scroll-smooth ${page ? '' : 'snap-y snap-mandatory'}`}
+        className={`relative min-h-0 flex-1 w-full overflow-y-auto motion-safe:scroll-smooth ${page ? '' : 'section-scroll'}`}
         aria-label="Content area"
       >
         {children}

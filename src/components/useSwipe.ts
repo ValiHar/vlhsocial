@@ -7,6 +7,10 @@ export function useSwipe(move: (step: number) => void) {
     onTouchStart(event: TouchEvent) {
       start.current = event.touches.length === 1 ? event.touches[0] : null;
     },
+    onPointerCancel() {
+      // The browser took over for vertical scrolling or pinch zoom.
+      start.current = null;
+    },
     onTouchEnd(event: TouchEvent) {
       const first = start.current;
       start.current = null;
@@ -15,7 +19,7 @@ export function useSwipe(move: (step: number) => void) {
       const dx = first.clientX - last.clientX;
       const dy = first.clientY - last.clientY;
       if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) {
-        event.preventDefault();
+        if (event.cancelable) event.preventDefault();
         move(dx > 0 ? 1 : -1);
       }
     },
