@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".8">
+      <stop stop-color="#583730"/><stop offset="1" stop-color="#251b1c"/>
+    </linearGradient>
+    <pattern id="mesh" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M0 50V0h50" stroke="#f7d1ba" opacity=".18"/>
+    </pattern>
+    <rect id="tile" width="118" height="104" x="-59" y="-52" rx="20" stroke="#f7d1ba" stroke-width="3" fill="#182c2b"/>
+    <path id="route" d="M120 226H520M320 125H268Q242 125 242 151V304Q242 330 268 330H520"/>
+  </defs>
+  <rect width="640" height="460" fill="url(#bg)"/>
+  <rect width="640" height="460" fill="url(#mesh)"/>
+  <use href="#route" stroke="#d49a89" stroke-width="4"/>
+  <g stroke="#f7d1ba" stroke-width="3" fill="#f7d1ba">
+    <circle cx="242" cy="226" r="8"/><circle cx="520" cy="330" r="10"/>
+    <circle cx="320" cy="125" r="10"/><path d="m423 219 9 7-9 7z"/>
+  </g>
+  <use href="#tile" x="120" y="226"/>
+  <use href="#tile" x="350" y="226"/>
+  <use href="#tile" x="520" y="226"/>
+  <g stroke="#f7d1ba" stroke-width="6">
+    <path d="m103 210-18 16 18 16m34-32 18 16-18 16m-11-40-12 48"/>
+    <path d="m350 198 30 16-30 16-30-16zm-30 28 30 16 30-16m-60 12 30 16 30-16"/>
+    <circle cx="520" cy="226" r="30"/><path d="m505 225 11 11 18-21"/>
+  </g>
+</svg>

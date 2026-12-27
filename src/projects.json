@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "skai",
+    "category": "professional",
+    "title": "Satellite imagery for emergency aid",
+    "shortTitle": "WFP · SKAI",
+    "field": "World Food Programme",
+    "featured": true,
+    "role": "Full Stack Engineer and DevOps Lead",
+    "organization": "United Nations World Food Programme",
+    "technologies": ["Satellite imagery", "Machine learning", "Full stack engineering", "DevOps"],
+    "image": "/skai.svg",
+    "alt": "Illustrated aerial view of a riverside neighborhood before and after a flood",
+    "summary": "As a full stack engineer and DevOps lead, I worked on SKAI and explored how satellite images could help food aid reach refugee camps sooner.",
+    "sections": [
+      {
+        "heading": "Which buildings were damaged?",
+        "text": "After a flood or an earthquake, relief teams need to know where the damage is concentrated. I worked on SKAI, which uses machine learning to compare satellite images taken before and after a disaster. It flags buildings that appear damaged so analysts know where to look first."
+      },
+      {
+        "heading": "Where are people taking shelter?",
+        "text": "With SKAI+, we explored how to detect temporary settlements in satellite images. If teams could identify newly formed refugee camps earlier, the World Food Programme could get food to people sooner."
+      },
+      {
+        "heading": "SKAI in the field",
+        "text": "WFP’s Innovation Accelerator and Google Research developed SKAI together. After the 2025 earthquake in Myanmar, WFP used it to assess 460,000 buildings. The analysis flagged nearly 4,000 as severely damaged or destroyed, helping response teams decide where to focus first."
+      }
+    ],
+    "link": "Read about SKAI at WFP",
+    "href": "https://innovation.wfp.org/project/SKAI"
+  },
+  {
+    "slug": "routing-in-orbit",
+    "category": "professional",
+    "title": "Routing data through moving satellites",
+    "shortTitle": "Satellite routing",
+    "field": "Network research",
+    "year": "2023–24",
+    "role": "Research engineer and co-author",
+    "organization": "Airbus Central Research and the Technical University of Munich",
+    "technologies": ["C++", "OMNeT++", "Discrete-event simulation", "Segment routing", "IPv6"],
+    "image": "/orbit.svg",
+    "alt": "Illustration of satellites relaying a signal above Earth",
+    "summary": "I built and tested a routing protocol that gives packets geographic checkpoints to follow as satellites move overhead.",
+    "sections": [
+      {
+        "heading": "A network in motion",
+        "text": "In low Earth orbit, the links between satellites change as they move. By the time a packet reaches a satellite, the next link on its route may have disappeared. For my master’s research with Airbus and the Technical University of Munich, I studied how to plan routes without tracking every link."
+      },
+      {
+        "heading": "Giving a packet waypoints",
+        "text": "Imagine marking a few places on a map and asking a packet to pass over them in order. The checkpoints stay put even as different satellites move into position. I built a working prototype of this approach, which we called Geographic Checkpoint Routing."
+      },
+      {
+        "heading": "Testing the idea",
+        "text": "I used C++ and OMNeT++ to model the Starlink constellation and test the protocol under different network conditions. In our simulations, it could match conventional source-based routing. Marcin Bosk, Nitinder Mohan, Paulo Mendes and I published the results at ACM LEO-NET 2024."
+      }
+    ],
+    "link": "Read the paper (PDF)",
+    "href": "https://spearlab.nl/papers/2024/segmentRoutingLEONET24.pdf"
+  },
+  {
+    "slug": "siteseeker",
+    "category": "professional",
+    "title": "Siteseeker for mobile network planning",
+    "shortTitle": "Siteseeker",
+    "field": "Tech4Germany",
+    "year": 2022,
+    "role": "Engineering fellow",
+    "organization": "Tech4Germany",
+    "technologies": ["TypeScript", "React", "Angular", "OpenLayers", "ArcGIS"],
+    "image": "/photos/tech4germany.webp",
+    "alt": "Valentin with visitors at a Tech4Germany workshop",
+    "summary": "I studied what slows down mobile network expansion in Germany and helped prototype a map for finding new mast sites.",
+    "sections": [
+      {
+        "heading": "Where the rollout slowed down",
+        "text": "As an engineering fellow at Tech4Germany, I interviewed civil servants and mapped the steps involved in expanding Germany’s mobile network. One delay came early. To assess a potential mast site, planners had to piece together information from several authorities."
+      },
+      {
+        "heading": "One search, several layers",
+        "photo": {
+          "src": "/photos/siteseeker.webp",
+          "alt": "Valentin presenting the mobile site planning challenge beside a screen",
+          "caption": "Presenting our approach at Tech4Germany, 2022."
+        },
+        "text": "Our team built Siteseeker as a prototype for Germany’s Federal Ministry for Digital and Transport. A planner could enter coordinates and a search radius to see existing masts, public land and protected areas together. The map also showed whom to contact at the local land registry."
+      },
+      {
+        "heading": "Beyond the prototype",
+        "text": "I coached ministry staff on how to test changes to their workflows. The ministry adopted our process maps and recommendations. I also helped write and pitch a proposal that secured €5 million for a broader digital infrastructure pilot programme."
+      }
+    ],
+    "link": "Explore the project archive",
+    "href": "https://tech4germany.github.io/2022/Prozessoptimierung%20im%20Mobilfunkausbau/Readme/"
+  },
+  {
+    "slug": "bmw-b48",
+    "category": "fun",
+    "title": "Inside the BMW B48",
+    "shortTitle": "BMW B48",
+    "field": "Interactive 3D model",
+    "role": "Developer and 3D modeler",
+    "organization": "Personal project",
+    "technologies": ["Three.js", "TypeScript", "3D modeling", "Animation"],
+    "image": "/photos/bmw-b48.jpg",
+    "alt": "Interactive model of the BMW B48 engine with labeled components and color-coded wiring",
+    "summary": "I built a BMW engine you can take apart in your browser. Lift the cylinder head, trace the wiring or turn the crankshaft to see how the pistons move.",
+    "sections": [
+      {
+        "heading": "Start with the engine in one piece",
+        "text": "I modeled the four-cylinder engine from the BMW X1 xDrive23i in Three.js. The German-language explorer lets you rotate the engine and select individual parts. Move the slider to pull the assemblies apart and see what sits behind each one."
+      },
+      {
+        "heading": "Follow a pair of pistons",
+        "text": "Open the crankshaft view and turn the crank through 360 degrees. Watch the two outer pistons move together as the inner pair travels in the opposite direction. You can step through the motion by hand or play it in slow motion."
+      }
+    ],
+    "link": "Explore the engine in 3D",
+    "href": "https://valihar.github.io/BMW-B48/",
+    "source": "https://github.com/ValiHar/BMW-B48",
+    "views": [
+      { "label": "Open the casing", "hash": "gehaeuse" },
+      { "label": "Move the crankshaft", "hash": "kurbeltrieb" },
+      { "label": "Trace the wiring", "hash": "harness" }
+    ]
+  }
+]

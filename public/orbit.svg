@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <linearGradient id="ocean" x2="0.35" y2="0.7">
+      <stop stop-color="#c89b8c"/><stop offset=".24" stop-color="#78524b"/><stop offset="1" stop-color="#271c1b"/>
+    </linearGradient>
+    <pattern id="stars" width="157" height="131" patternUnits="userSpaceOnUse" fill="white">
+      <circle cx="22" cy="33" r=".9"/><circle cx="120" cy="27" r="1.5"/><circle cx="68" cy="122" r="1"/><circle cx="89" cy="66" r=".7"/>
+    </pattern>
+    <g id="meridians" stroke="#dcafa1">
+      <ellipse rx="265" ry="265"/><ellipse rx="250" ry="265"/><ellipse rx="210" ry="265"/>
+      <ellipse rx="151" ry="265"/><ellipse rx="78" ry="265"/><path d="M0-265v530"/>
+    </g>
+    <g id="sat" stroke="#1f2928" stroke-width="2">
+      <path d="M-65 0H65" stroke="#fff" stroke-width="5"/>
+      <path d="M-68-15h45v30h-45zM23-15h45v30H23z" fill="#557571" stroke="white" />
+      <path d="M-53-15v30m15 0v-30M38-15v30m15 0v-30M-68 0h45m46 0h45" stroke="#fff"/>
+      <path d="M-14-19h28v36h-28zM-22 19Q0 47 22 19z" fill="#fff"/>
+    </g>
+  </defs>
+  <path fill="#131f21" d="M0 0h640v460H0z"/>
+  <path fill="url(#stars)" d="M0 0h640v460H0z"/>
+  <g transform="translate(255 486) rotate(-33)">
+    <circle r="265" fill="url(#ocean)"/>
+    <g opacity=".65"><use href="#meridians"/><use href="#meridians" transform="rotate(90)"/></g>
+    <circle r="265" stroke="white" stroke-width="2"/>
+    <circle r="340" stroke="#88aca8" stroke-dasharray="6 6" stroke-width="2"/>
+    <circle r="410" stroke="#88aca8"/>
+  </g>
+  <path d="M122 171 376 94l179 231-251-89z" stroke="#f7d1ba" stroke-width="3"/>
+  <circle cx="304" cy="236" r="15" stroke="#f7d1ba" stroke-width="2"/><circle cx="304" cy="236" r="7" fill="#f7d1ba"/>
+  <use href="#sat" transform="translate(122 171) rotate(-23) scale(.8)"/>
+  <use href="#sat" transform="translate(376 94) rotate(16)"/>
+  <use href="#sat" transform="translate(555 325) rotate(56) scale(.7)"/>
+</svg>
