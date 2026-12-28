@@ -6,7 +6,7 @@ import ProjectPage from './components/ProjectPage';
 import LinksPage from './components/LinksPage';
 import CvPage from './components/CvPage';
 import projects from './projects.json';
-import { currentPath as path, siteUrl } from './site';
+import { currentPath as path } from './site';
 
 const project = projects.find(item => path === '/projects/' + item.slug);
 
@@ -18,7 +18,7 @@ if (path) {
 
 export default function App() {
   if (project) {
-    return <Layout page="work"><ProjectPage project={project} /></Layout>;
+    return <Layout page="work" projectSlug={project.slug}><ProjectPage project={project} /></Layout>;
   }
   if (path === '/links') {
     return <Layout page="links"><LinksPage /></Layout>;
@@ -31,7 +31,6 @@ export default function App() {
       <Layout page="missing">
         <div className="page-shell">
           <h1>Page not found</h1>
-          <a className="text-link" href={siteUrl('/')}>Return home</a>
         </div>
       </Layout>
     );

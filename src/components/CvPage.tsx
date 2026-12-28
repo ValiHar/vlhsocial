@@ -65,7 +65,7 @@ export default function CvPage() {
         <h1 className="display-title">Valentin Hartig</h1>
         <p className="body-copy">Consultant and software engineer · Munich, Germany</p>
         <div className="cv-contact">
-          {contactLinks.filter(contact => contact.icon !== 'file').map(({ label, icon, href }) => (
+          {contactLinks.map(({ label, icon, href }) => (
             <a key={label} href={href} className="text-link">
               <Icon name={icon} /> {label}
             </a>

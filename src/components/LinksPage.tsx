@@ -9,7 +9,7 @@ export default function LinksPage() {
   return (
     <div className="page-shell links-page">
       <div className="links-heading">
-        <a className="avatar" href={siteUrl('/')} aria-label="Valentin Hartig’s portfolio"><img src={siteUrl('/photos/valentin.png')} alt="" /></a>
+        <div className="avatar"><img src={siteUrl('/photos/valentin.png')} alt="" /></div>
         <div>
           <h1 className="display-title">Valentin Hartig</h1>
           <p className="body-copy">Consultant and software engineer</p>

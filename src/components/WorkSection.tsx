@@ -16,7 +16,6 @@ const consulting = [
     image: '/broadcast.svg',
     summary: 'As technical project manager, I led work on an integrated, end-to-end design system for hundreds of apps across all device types.',
     technologies: ['Figma', 'Design tokens', 'Stencil', 'Web Components', 'React', 'Next.js', 'Tailwind CSS'],
-    url: '#contact',
   },
   {
     slug: 'developer-platform',
@@ -27,7 +26,6 @@ const consulting = [
     image: '/platform.svg',
     summary: 'I designed the platform and owned its roadmap. Teams could start with a Backstage template and deploy to Kubernetes.',
     technologies: ['Backstage', 'GitLab CI/CD', 'Kubernetes', 'Argo CD', 'Terraform', 'Helm'],
-    url: '#contact',
   },
   {
     slug: 'broadcast-audio',
@@ -37,7 +35,6 @@ const consulting = [
     image: '/audio.svg',
     summary: 'I worked on a cloud-based software platform for radio stations.',
     technologies: ['Cloud computing', 'Radio broadcasting'],
-    url: '#contact',
   },
 ];
 
@@ -65,7 +62,6 @@ const WorkSection: React.FC = () => {
   const [group, setGroup] = useState(initialGroup);
   const { projects } = group;
   const [active, setActive] = useState(Math.max(0, projects.findIndex(p => p.slug === selectedSlug)));
-  const current = projects[active];
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const selectProject = (index: number, nextGroup = group) => {
@@ -86,15 +82,17 @@ const WorkSection: React.FC = () => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
     move(event.key === 'ArrowRight' ? 1 : -1);
-    // Keep Enter usable after the old card becomes inert.
+    // Consulting summaries have no detail page. Keep arrow navigation on their tabs.
     requestAnimationFrame(() => {
-      carouselRef.current?.querySelector<HTMLAnchorElement>('.project-slide:not([inert]) a')
-        ?.focus({ preventScroll: true });
+      const carousel = carouselRef.current;
+      const link = carousel?.querySelector<HTMLAnchorElement>('.project-slide:not([inert]) a');
+      const tab = carousel?.querySelector<HTMLButtonElement>('.project-tabs [aria-pressed=true]');
+      (link ?? tab)?.focus({ preventScroll: true });
     });
   };
 
   return (
-    <FullPageSection id="work" className="work-stage" nextTarget="#contact">
+    <FullPageSection id="work" className="work-stage">
       <div className="work-inner" ref={carouselRef} onKeyDown={handleKeyDown}>
         <div className="work-heading">
           <h2 className="display-title">Selected work</h2>
@@ -108,21 +106,6 @@ const WorkSection: React.FC = () => {
               </button>
             ))}
           </div>
-          {projects.length > 1 && (
-            <div className="project-controls flex items-center gap-2">
-              <span className="project-count" aria-live="polite">
-                {String(active + 1).padStart(2, '0')} <span>/ {String(projects.length).padStart(2, '0')}</span>
-              </span>
-              <button className="circle" aria-label="Previous project"
-                onClick={() => move(-1)}>
-                <Icon name="arrow" className="rotate-180" />
-              </button>
-              <button className="circle" aria-label="Next project"
-                onClick={() => move(1)}>
-                <Icon name="arrow" />
-              </button>
-            </div>
-          )}
         </div>
         <div
           role="region"
@@ -135,13 +118,7 @@ const WorkSection: React.FC = () => {
               {projects.map((p, i) => (
                 <div key={p.slug} inert={active !== i} className="project-slide shrink-0 basis-full px-2"
                   role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${projects.length}`}>
-                  <a href={p.url} className={`project-card side-${i % 2 ? 'right' : 'left'}`}
-                    onClick={event => {
-                      if (p.url !== '#contact' && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-                        selectProject(i);
-                      }
-                    }}
-                  >
+                  <article className={`project-card side-${i % 2 ? 'right' : 'left'}`}>
                     <div className="card-inner">
                       <div>
                         <span className="eyebrow">
@@ -150,11 +127,25 @@ const WorkSection: React.FC = () => {
                         </span>
                         <h3>{p.title}</h3>
                         <p className="body-copy">{p.summary}</p>
-                        <span className="text-link">{p.url === '#contact' ? 'Get in touch' : 'View project'} <Icon name="arrow" /></span>
+                        <ul className="work-skills" aria-label="Technologies and methods">
+                          {p.technologies.map((skill, index) => (
+                            <li key={skill} className="skill-chip" style={{ animationDelay: `${120 + index * 65}ms` }}>
+                              {skill}
+                            </li>
+                          ))}
+                        </ul>
+                        {'url' in p && (
+                          <a href={p.url} className="text-link" aria-label={`View project — ${p.title}`}
+                            onClick={event => {
+                              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) selectProject(i);
+                            }}>
+                            View project <Icon name="arrow" />
+                          </a>
+                        )}
                       </div>
                       <img src={siteUrl(p.image)} alt="" />
                     </div>
-                  </a>
+                  </article>
                 </div>
               ))}
             </div>
@@ -170,20 +161,7 @@ const WorkSection: React.FC = () => {
               ))}
             </div>
           )}
-          {'source' in current && current.source && (
-            <div className="project-actions">
-              <a className="text-link" href={current.href}>{current.link} <Icon name="arrow" className="-rotate-45" /></a>
-              <a className="text-link" href={current.source}><Icon name="github" /> View source</a>
-            </div>
-          )}
         </div>
-        <ul className="work-skills flex flex-wrap justify-center gap-2 mt-7" aria-label="Technologies and methods">
-          {current.technologies.map((skill, i) => (
-            <li key={skill} className="skill-chip" style={{ animationDelay: `${120 + i * 100}ms` }}>
-              {skill}
-            </li>
-          ))}
-        </ul>
       </div>
     </FullPageSection>
   );

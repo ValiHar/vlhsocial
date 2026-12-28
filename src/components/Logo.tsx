@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { animate, stagger } from 'animejs';
-import { siteUrl } from '../site';
 
 const Logo: React.FC = () => {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -20,17 +19,12 @@ const Logo: React.FC = () => {
   }, []);
 
   return (
-    <a
-      ref={ref}
-      href={siteUrl('/#about')}
-      aria-label="vlh.social — Home"
-      className="wordmark"
-    >
+    <span ref={ref} className="wordmark" role="img" aria-label="vlh.social">
       <span className="brand-mark" aria-hidden="true" />
       <span className="brand-text">
         {'vlh.social'.split('').map((ch, i) => <span key={i} className="vlh-letter inline-block">{ch}</span>)}
       </span>
-    </a>
+    </span>
   );
 };
 

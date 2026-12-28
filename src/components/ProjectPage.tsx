@@ -28,12 +28,6 @@ export default function ProjectPage({ project }: { project: Project }) {
 
   return (
     <article className="page-shell project-page">
-      <div className="flex justify-between gap-3 flex-wrap items-center">
-        <a className="text-link" href={siteUrl(`/?project=${project.slug}#work`)}>
-          <Icon name="arrow" className="rotate-180" /> All work
-        </a>
-        <CopyButton value={location.href} label="Copy link" />
-      </div>
       <div className="project-lead">
         <div>
           <span className="eyebrow">{project.field}{project.year && ` · ${project.year}`}</span>
@@ -47,9 +41,7 @@ export default function ProjectPage({ project }: { project: Project }) {
           <OrbitPreview project={project} />
         ) : project.views ? (
           <figure className="model-preview">
-            <a href={project.href} aria-label={project.link}>
-              <img src={siteUrl(project.image)} alt={project.alt} />
-            </a>
+            <img src={siteUrl(project.image)} alt={project.alt} />
             {project.credit && (
               <figcaption className="mt-3 text-sm text-brand-blush">
                 <a className="underline underline-offset-2" href={project.credit.href}>{project.credit.text}</a>
@@ -69,9 +61,12 @@ export default function ProjectPage({ project }: { project: Project }) {
           <ul className="flex flex-wrap gap-2 mt-3">
             {project.technologies.map(item => <li className="skill-chip" key={item}>{item}</li>)}
           </ul>
-          {project.source && (
-            <a className="text-link mt-3" href={project.source}><Icon name="github" /> View source</a>
-          )}
+          <div className="mt-4 flex flex-wrap gap-x-6">
+            {project.source && (
+              <a className="text-link" href={project.source}><Icon name="github" /> View source</a>
+            )}
+            <CopyButton value={location.href} label="Copy link" />
+          </div>
         </aside>
         <div>
           {project.sections.map(section => (

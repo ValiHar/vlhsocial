@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Icon } from './Icons';
 import Portrait from './Portrait';
 import FullPageSection from './FullPageSection';
-import { siteUrl } from '../site';
+import MunichTime from './MunichTime';
 
 export default function AboutSection() {
   const portraitRef = useRef<HTMLElement>(null);
@@ -29,24 +29,19 @@ export default function AboutSection() {
   }, []);
 
   return (
-    <FullPageSection id="about" className="about-stage" nextTarget="#work" nextLabel="Scroll">
+    <FullPageSection id="about" className="about-stage">
       <div className="about-grid">
         <div className="about-text">
           <div className="hero-tagline eyebrow">
             <Icon name="pin" />
-            {['Munich,', 'Germany'].map((word, i) => (
-              <span key={word} style={{ animationDelay: `${200 + i * 120}ms` }}>{word}</span>
-            ))}
+            <span>Munich, Germany</span>
+            <MunichTime />
           </div>
           <h1 className="hero-headline display-title">Valentin Hartig</h1>
           <div className="intro-body body-copy">
             <p>I’m a software engineer and consultant at <a className="inline-link" href="https://www.netlight.com/">Netlight</a>.</p>
-            <p>For my master’s thesis, I studied <a className="inline-link" href={siteUrl('/projects/routing-in-orbit/')}>how satellites route data</a>. With the <a className="inline-link" href={siteUrl('/projects/skai/')}>World Food Programme</a>, I explored how satellite images could help get food to refugee camps sooner.</p>
+            <p>For my master’s thesis, I studied how satellites route data. With the World Food Programme, I explored how satellite images could help get food to refugee camps sooner.</p>
             <p>I travel whenever I can, ideally with climbing shoes in my bag.</p>
-          </div>
-          <div className="intro-actions flex flex-wrap gap-3">
-            <a href="#work" className="cta-btn kind-primary">View my work <Icon name="arrow" className="rotate-90" /></a>
-            <a href="#contact" className="cta-btn">Get in touch <Icon name="arrow" className="-rotate-45" /></a>
           </div>
         </div>
         <figure ref={portraitRef} className="about-portrait">

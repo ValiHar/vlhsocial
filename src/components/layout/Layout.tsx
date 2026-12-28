@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Header from './Header';
-import Footer from './Footer';
 import BackgroundManager from '../BackgroundManager';
 
 interface LayoutProps {
   children: ReactNode;
   page?: 'work' | 'links' | 'cv' | 'missing';
+  projectSlug?: string;
 }
 
-export default function Layout({ children, page }: LayoutProps) {
+export default function Layout({ children, page, projectSlug }: LayoutProps) {
   const mainRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState<string>(page ?? 'about');
 
@@ -58,7 +58,7 @@ export default function Layout({ children, page }: LayoutProps) {
   return (
     <div className="site h-dvh flex flex-col text-brand-mist font-sans relative isolate">
       <BackgroundManager active={active === 'missing' || active === 'cv' ? 'links' : active} />
-      <Header active={active} />
+      <Header active={active} projectSlug={projectSlug} />
       <main
         ref={mainRef}
         className={`relative min-h-0 flex-1 w-full overflow-y-auto motion-safe:scroll-smooth ${page ? '' : 'section-scroll'}`}
@@ -66,7 +66,6 @@ export default function Layout({ children, page }: LayoutProps) {
       >
         {children}
       </main>
-      <Footer />
     </div>
   );
 }
