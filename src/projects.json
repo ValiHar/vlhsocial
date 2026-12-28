@@ -95,6 +95,45 @@
     "href": "https://tech4germany.github.io/2022/Prozessoptimierung%20im%20Mobilfunkausbau/Readme/"
   },
   {
+    "slug": "walker-lab",
+    "category": "fun",
+    "title": "Walker Lab",
+    "shortTitle": "Walker Lab",
+    "field": "3D satellite simulator",
+    "role": "Developer",
+    "organization": "Personal project",
+    "technologies": ["TypeScript", "Three.js", "satellite.js", "Packet routing"],
+    "image": "/photos/walker-lab.jpg",
+    "alt": "A satellite above Africa switches laser links in a network of 192 satellites orbiting Earth.",
+    "credit": {
+      "text": "Earth imagery from NASA Earth Observatory’s Blue Marble.",
+      "href": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/"
+    },
+    "summary": "How does a packet get from Munich to Sydney when every satellite along the way is moving? I built Walker Lab to try out the routing ideas from my master’s thesis.",
+    "sections": [
+      {
+        "heading": "Same trip, different route",
+        "text": "The two cities stay put, but the satellites keep moving. For my thesis, I studied how to guide a packet using geographic checkpoints. In Walker Lab you can pause at each hop to see why a satellite picked its next neighbour, then compare that route with the shortest path."
+      },
+      {
+        "heading": "The two seconds between links",
+        "text": "When a satellite points its laser at a new neighbour, it takes time to establish the connection. In the handover experiment I set that delay to two seconds. Step through it and watch the new link turn from gold to green when it can carry a packet."
+      },
+      {
+        "heading": "From a crankshaft to an orbit",
+        "text": "I reused the camera and playback controls from my BMW engine model. This time you can look down from the North Pole, switch between Walker Delta and Walker Star, and see how the orbital planes line up."
+      }
+    ],
+    "link": "Open Walker Lab",
+    "href": "https://valihar.github.io/Walker-Lab/",
+    "source": "https://github.com/ValiHar/Walker-Lab",
+    "views": [
+      { "label": "Compare routes to Sydney", "hash": "thesis" },
+      { "label": "Trace a failed delivery", "hash": "thesis/santiago" },
+      { "label": "Watch a laser switch", "hash": "handover" }
+    ]
+  },
+  {
     "slug": "bmw-b48",
     "category": "fun",
     "title": "Inside the BMW B48",
