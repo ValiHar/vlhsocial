@@ -14,6 +14,7 @@
   --line: rgb(244 244 244 / 19%);
   --paper: #f7d1ba;
   --quiet: #d3dddb;
+  --legal-height: calc(3.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 button:enabled { cursor: pointer; }
@@ -159,7 +160,24 @@ body { background: #10191a; }
   min-height: 100%;
   padding: 38px 0 86px;
 }
-.fullpage-section:last-child { padding-bottom: 38px; }
+.contact-stage {
+  min-height: calc(100% - var(--legal-height));
+  padding-bottom: 38px;
+}
+.legal-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  min-height: var(--legal-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  color: var(--quiet);
+  font-size: .85rem;
+  scroll-snap-align: end;
+}
+.legal-links a { padding-block: 12px; }
+.legal-links a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: .25em; }
 .about-grid {
   display: grid;
   grid-template-columns: 1.13fr 1fr;
@@ -300,6 +318,49 @@ body { background: #10191a; }
 .contact-stage.is-entered .underline-svg path { animation: underlineDraw .7s ease forwards .45s; }
 
 .page-shell { width: min(86%, 1060px); padding: 38px 0 64px; margin-inline: auto; animation: pageIn .5s ease-out; }
+/* The legal notices also work when JavaScript is disabled. */
+.legal-page {
+  min-height: 100svh;
+  background: radial-gradient(ellipse 75% 32rem at 88% 0%, #27433e, transparent), linear-gradient(150deg, #10191a, #192624);
+  color: #e4e9e7;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.legal-page header, .legal-page main { width: min(89%, 44rem); margin-inline: auto; }
+.legal-page header {
+  padding-block: clamp(18px, 4vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: .9rem;
+}
+.legal-page main { padding-block: clamp(36px, 6vw, 76px) 72px; }
+.legal-page .display-title { font-size: clamp(2.15rem, 8vw, 3.75rem); margin-block: 12px 24px; }
+.legal-page h2 {
+  color: var(--paper);
+  margin-block: 2em .5em;
+  font-size: clamp(1.3rem, 3.4vw, 1.6rem);
+  font-weight: 570;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+.legal-page p + p { margin-top: 1em; }
+.legal-page address { border-left: 2px solid var(--paper); padding-left: 1.25em; font-style: normal; margin-top: 1.4em; }
+.legal-page aside { margin-top: 2.5rem; border-top: 1px solid var(--line); }
+.legal-page aside h2 { margin-top: 1.4em; }
+.legal-page .draft { color: var(--paper); }
+.legal-language { font-size: .92rem; }
+#en:target .german, #en:not(:target) .english { display: none; }
+@media print {
+  .legal-page { background: white; color: black; --paper: black; font-size: 11pt; }
+  .legal-page header, .legal-language { display: none; }
+  .legal-page main { width: 100%; padding: 0; }
+  .legal-page h2 { break-after: avoid; }
+}
 .project-lead, .project-story { display: grid; gap: 7%; }
 .project-lead { grid-template-columns: 1.1fr 1fr; align-items: center; padding-block: 48px; }
 .project-lead .display-title { margin-block: 16px 18px; font-size: clamp(38px, 4vw, 58px); text-wrap: balance; }
@@ -451,6 +512,7 @@ body { background: #10191a; }
 .cv-list time, .cv-list dd { color: #b7d9d0; white-space: nowrap; font-size: .92em; }
 @media print {
   @page { margin: 12mm; }
+  .legal-links { display: none; }
   html:has(.cv-page), body:has(.cv-page) { background: white; color-scheme: light; }
   .site:has(.cv-page) { display: block; height: auto; color: #172625; --quiet: #263838; --paper: #214e47; }
   .site:has(.cv-page) :is(.backdrop, .site-header, button, svg, .cv-publications-link) { display: none; }
@@ -617,9 +679,9 @@ body { background: #10191a; }
   }
   /* Even on a tall tablet, each destination should reach the navigation midpoint. */
   .fullpage-section { min-height: 56svh; padding-block: 20px 36px; }
-  .fullpage-section:last-child {
-    min-height: calc(100dvh - var(--nav-height));
-    padding-bottom: max(42px, env(safe-area-inset-bottom));
+  .contact-stage {
+    min-height: calc(100dvh - var(--nav-height) - var(--legal-height));
+    padding-bottom: 22px;
   }
 
   /* The colors move with the content, independent of the active navigation item. */

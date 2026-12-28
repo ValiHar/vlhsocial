@@ -25,6 +25,21 @@ npm run preview
 
 The Pages workflow builds and publishes `dist` on pushes to `main`. It reads the site path from GitHub Pages. To preview the repository path locally, run `PAGES_BASE_PATH=/vlhsocial npm run build` followed by `PAGES_BASE_PATH=/vlhsocial npm run preview`.
 
+## Legal notices
+
+`impressum/index.html` and `datenschutz/index.html` are standalone pages. They work without JavaScript. The privacy notice has an English version at `/datenschutz/#en`.
+
+The current text assumes a personal career portfolio based in Germany. Check the operator details, the handling of messages and the scope of any professional services before publishing. Revisit the notices if the hosting, analytics, embeds or contact methods change.
+
+The build reads two values from an ignored `.env.local` file for local previews and the corresponding GitHub Actions repository secrets for publishing.
+
+| Name | Public information |
+| --- | --- |
+| `LEGAL_STREET` | Street and house number where legal documents can be served |
+| `LEGAL_CITY` | Postcode and town or city in Germany |
+
+These values **will be visible to anyone visiting either notice**. Keeping them out of source control avoids storing them in the public commit history. Missing values show a draft label locally and stop the Pages workflow before publication.
+
 ## Customization
 
 - Edit the section components under `src/components` and the theme in `src/index.css`.

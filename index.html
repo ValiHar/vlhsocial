@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style>
       html { background: #10191a; color-scheme: dark; }
@@ -14,6 +15,12 @@
   </head>
   <body class="bg-black text-zinc-100 antialiased selection:bg-white/20 font-sans">
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 1.5rem; color: #f7d1ba" lang="de">
+        <a href="%BASE_URL%impressum/">Impressum</a> ·
+        <a href="%BASE_URL%datenschutz/">Datenschutz <span lang="en">/ Privacy</span></a>
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

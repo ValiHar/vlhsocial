@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Header from './Header';
 import BackgroundManager from '../BackgroundManager';
+import { siteUrl } from '../../site';
 
 interface LayoutProps {
   children: ReactNode;
@@ -65,6 +66,10 @@ export default function Layout({ children, page, projectSlug }: LayoutProps) {
         aria-label="Content area"
       >
         {children}
+        <footer className="legal-links" lang="de">
+          <a href={siteUrl('/impressum/')}>Impressum</a>
+          <a href={siteUrl('/datenschutz/')}>Datenschutz <span lang="en">/ Privacy</span></a>
+        </footer>
       </main>
     </div>
   );

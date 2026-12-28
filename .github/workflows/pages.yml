@@ -30,9 +30,17 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run build
+      - name: Build portfolio and legal notices
+        run: |
+          if [[ -z "${LEGAL_STREET//[[:space:]]/}" || -z "${LEGAL_CITY//[[:space:]]/}" ]]; then
+            echo "::error::Set LEGAL_STREET and LEGAL_CITY before publishing the legal notices."
+            exit 1
+          fi
+          npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          LEGAL_STREET: ${{ secrets.LEGAL_STREET }}
+          LEGAL_CITY: ${{ secrets.LEGAL_CITY }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: dist
